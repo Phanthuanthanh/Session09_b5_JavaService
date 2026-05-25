@@ -1,0 +1,5 @@
+# Phân tích: 2 Lý do JSON Log vượt trội hơn Text Log trên ELK/Datadog
+
+1. **Truy vấn và lọc dữ liệu (Query & Filter) tốc độ cao:** Text log thô bắt buộc các hệ thống giám sát phải dùng Regular Expression (Regex) để cắt chuỗi, rất chậm và tốn tài nguyên. Ngược lại, JSON tổ chức dữ liệu theo dạng Key-Value (ví dụ: `{"level":"ERROR", "requestId":"abc"}`). Các hệ thống ELK đánh chỉ mục (Index) trực tiếp các Key này, cho phép lập trình viên gõ lệnh tìm kiếm và lọc dữ liệu hàng triệu dòng chỉ trong vài mili-giây.
+
+2. **Tự động phân tích và trực quan hóa (Auto-Parsing & Dashboarding):** JSON là ngôn ngữ cấu trúc chuẩn mà mọi máy tính đều hiểu tự nhiên. Khi đẩy lên Datadog hay Kibana, hệ thống tự động nhận diện các trường như số hóa (number), ngày tháng (timestamp), hoặc text để tự động phân nhóm và vẽ ra các biểu đồ theo thời gian thực (ví dụ: Biểu đồ cột đếm số lượng HTTP 500) mà không cần con người phải viết code cấu hình bóc tách dữ liệu thủ công.
